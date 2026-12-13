@@ -172,7 +172,6 @@ export const API_ENDPOINTS = {
 
   ANNOUNCEMENTS: {
     LIST: "announcements",
-    ACTIVE: "announcements/active",
     CREATE: "announcements",
     DETAILS: (id: number | string) => `announcements/${id}`,
     UPDATE: (id: number | string) => `announcements/${id}`,
