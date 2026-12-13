@@ -168,6 +168,18 @@ export async function uploadFile(
   return { ...result, ...columns };
 }
 
+export async function downloadUploadedFile(url: string): Promise<Blob> {
+  try {
+    const response = await axiosInstance.get<Blob>("upload/download", {
+      params: { url },
+      responseType: "blob",
+    });
+    return response.data;
+  } catch (error) {
+    throw new Error(getApiErrorMessage(error, "Unable to download image"));
+  }
+}
+
 export async function deleteUploadedFile(
   url: string,
   path?: string,

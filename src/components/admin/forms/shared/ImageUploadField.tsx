@@ -17,12 +17,20 @@ import {
   useSortable,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { CloudUpload, GripVertical, ImagePlus, Loader2, X } from "lucide-react";
+import {
+  CloudUpload,
+  Download,
+  GripVertical,
+  ImagePlus,
+  Loader2,
+  X,
+} from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/common/Button";
 import {
   deleteUploadedFile,
   deleteUploadedVideo,
+  downloadUploadedFile,
   uploadFile,
   type S3UploadResult,
 } from "@/services/api/uploadService";
@@ -60,6 +68,8 @@ function ImageFullView({
   alt?: string;
   onClose: () => void;
 }) {
+  const [downloadError, setDownloadError] = useState("");
+
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") onClose();
@@ -75,6 +85,28 @@ function ImageFullView({
     };
   }, [onClose]);
 
+  async function handleDownload() {
+    setDownloadError("");
+
+    try {
+      const blob = await downloadUploadedFile(src);
+      const objectUrl = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      const fileName =
+        new URL(src, window.location.href).pathname.split("/").pop() ||
+        "banner-image";
+      anchor.href = objectUrl;
+      anchor.download = fileName;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+    } catch (error) {
+      console.error("Unable to download admin image", error);
+      setDownloadError("Unable to download this image. Please try again.");
+    }
+  }
+
   return (
     <div
       className="fixed inset-0 z-[80] flex items-center justify-center bg-black/80 p-4"
@@ -85,6 +117,15 @@ function ImageFullView({
         if (event.target === event.currentTarget) onClose();
       }}
     >
+      <button
+        type="button"
+        onClick={() => void handleDownload()}
+        className="absolute right-16 top-4 inline-flex items-center gap-2 rounded-lg bg-white px-3 py-2 text-sm font-medium text-zinc-800 shadow transition-colors hover:bg-zinc-100"
+        aria-label="Download image"
+      >
+        <Download className="h-5 w-5" />
+        <span>Download</span>
+      </button>
       <button
         type="button"
         onClick={onClose}
@@ -99,6 +140,11 @@ function ImageFullView({
         alt={alt}
         className="max-h-[90vh] max-w-[min(96vw,1200px)] object-contain"
       />
+      {downloadError ? (
+        <p className="absolute bottom-4 rounded-lg bg-red-950/90 px-4 py-2 text-sm text-white">
+          {downloadError}
+        </p>
+      ) : null}
     </div>
   );
 }
