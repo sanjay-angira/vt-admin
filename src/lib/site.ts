@@ -13,6 +13,19 @@ export function getSiteUrl(): string {
   }
 }
 
+export function getStorefrontUrl(): string {
+  const fallback = "https://www.vrindavantattva.com";
+  const raw = process.env.NEXT_PUBLIC_STOREFRONT_URL?.trim() || fallback;
+  const normalized = raw.replace(/\/+$/, "");
+  try {
+    const url = new URL(normalized);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return fallback;
+    return `${url.protocol}//${url.host}`;
+  } catch {
+    return fallback;
+  }
+}
+
 export function getSiteName(): string {
   return "Vrindavan Rasa";
 } 

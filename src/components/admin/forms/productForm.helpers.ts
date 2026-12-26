@@ -5,6 +5,7 @@ import {
   getRememberedImageSizes,
   rememberImageSizes,
 } from "@/utils/imageSizesCache";
+import { getStorefrontUrl } from "@/lib/site";
 
 export { buildVariantSlug } from "./shared/generateSlug";
 
@@ -255,6 +256,7 @@ export type ProductSeoValues = {
 
 export type ProductFormValues = {
   productName: string;
+  productSlug: string;
   shortDescription: string;
   description: string;
   certificate: string;
@@ -274,6 +276,40 @@ export type ProductFormValues = {
   variants: ProductVariant[];
   seo: ProductSeoValues;
 };
+
+export function buildProductSeoDefaults(
+  productName: string,
+  productSlug: string,
+  image = "",
+): ProductSeoValues {
+  const name = productName.trim() || "Product";
+  const slug = productSlug.trim() || generateSlug(name);
+  const keyword = name.toLowerCase();
+  const title = `Buy ${name} Online | Vrindavan Tattva`;
+  const description = `Explore ${name} from Vrindavan Tattva. View product details, available pack sizes and pricing, and order online with convenient delivery across India.`;
+
+  return {
+    metaTitle: title,
+    metaDescription: description,
+    metaKeywords: keyword,
+    focusKeyword: keyword,
+    canonicalUrl: `${getStorefrontUrl()}/product/${slug}`,
+    metaRobots: "index, follow",
+    ogTitle: title,
+    ogDescription: description,
+    ogImage: image,
+    ogType: "product",
+    twitterCard: "summary_large_image",
+    twitterTitle: title,
+    twitterDescription: description,
+    twitterImage: image,
+    schemaType: "Product",
+    schemaData: "",
+    slug,
+    breadcrumbsTitle: name,
+    primaryKeywordDensity: "",
+  };
+}
 
 export const PRODUCT_FORM_STEPS = [
   { id: 1, label: "Product Information" },
@@ -301,6 +337,7 @@ export const emptyVariant = (): ProductVariant => ({
 
 export const productFormInitialValues: ProductFormValues = {
   productName: "",
+  productSlug: "",
   shortDescription: "",
   description: "",
   certificate: "",

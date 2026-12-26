@@ -9,7 +9,7 @@ import {
   Plus,
   Trash2,
 } from "lucide-react";
-import { useEffect, useState, useCallback, type FormEvent, type MouseEvent } from "react";
+import { useEffect, useRef, useState, useCallback, type FormEvent, type MouseEvent } from "react";
 import * as Yup from "yup";
 import { Button } from "@/components/common/Button";
 import { Input } from "@/components/common/Input";
@@ -49,6 +49,7 @@ import {
   buildAttributeMetaByIdFromRecord,
   buildAttributeNameById,
   buildAttributeNameByIdFromRecord,
+  buildProductSeoDefaults,
   buildProductPayload,
   createEmptyVariantAttribute,
   emptyVariant,
@@ -68,9 +69,11 @@ import {
   type AttributeMeta,
   type AttributeViewOption,
   type ProductFormValues,
+  type ProductSeoValues,
   type ProductVariant,
 } from "./productForm.helpers";
 import { FormQuillEditor } from "./shared/FormQuillEditor";
+import { generateSlug } from "./shared/generateSlug";
 
 const variantSchema = Yup.object({
   name: requiredString("Variant name", 1),
@@ -106,6 +109,7 @@ const variantSchema = Yup.object({
 
 const schema = Yup.object({
   productName: requiredString("Product name", 2),
+  productSlug: Yup.string(),
   shortDescription: requiredString("Short description", 2),
   description: htmlMinLength("Description", 2),
   certificate: Yup.string().url("Enter a valid certificate URL").nullable().transform((value) => value || ""),
@@ -562,6 +566,8 @@ export function ProductForm({ module, recordId }: AdminFormProps) {
     validationSchema: schema,
     mapRecordToValues: (record) => {
       const seo = (record.seo ?? {}) as Record<string, unknown>;
+      const productName = String(record.productName ?? "");
+      const productSlug = String(record.productSlug ?? "");
 
       const variants = Array.isArray(record.variants)
         ? (record.variants as Record<string, unknown>[]).map((variant) => ({
@@ -615,9 +621,23 @@ export function ProductForm({ module, recordId }: AdminFormProps) {
         attributeIds,
         attributeMetaById
       );
+      const seoDefaults = productName
+        ? buildProductSeoDefaults(
+            productName,
+            productSlug,
+            syncedVariants[0]?.images[0] ?? "",
+          )
+        : productFormInitialValues.seo;
+      const seoString = (key: keyof ProductSeoValues, legacyValue?: unknown) => {
+        for (const value of [seo[key], legacyValue]) {
+          if (typeof value === "string" && value.trim()) return value;
+        }
+        return seoDefaults[key];
+      };
 
       return {
-        productName: String(record.productName ?? ""),
+        productName,
+        productSlug,
         shortDescription: String(record.shortDescription ?? ""),
         description: String(record.description ?? ""),
         certificate: String(record.certificate ?? ""),
@@ -642,34 +662,140 @@ export function ProductForm({ module, recordId }: AdminFormProps) {
         attributeCustomerDisplay,
         variants: syncedVariants,
         seo: {
-          metaTitle: String(seo.metaTitle ?? record.metaTitle ?? ""),
-          metaDescription: String(seo.metaDescription ?? record.metaDescription ?? ""),
-          metaKeywords: String(seo.metaKeywords ?? record.metaKeywords ?? ""),
-          focusKeyword: String(seo.focusKeyword ?? ""),
-          canonicalUrl: String(seo.canonicalUrl ?? ""),
-          metaRobots: String(seo.metaRobots ?? "index, follow"),
-          ogTitle: String(seo.ogTitle ?? ""),
-          ogDescription: String(seo.ogDescription ?? ""),
-          ogImage: String(seo.ogImage ?? ""),
-          ogType: String(seo.ogType ?? "product"),
-          twitterCard: String(seo.twitterCard ?? "summary_large_image"),
-          twitterTitle: String(seo.twitterTitle ?? ""),
-          twitterDescription: String(seo.twitterDescription ?? ""),
-          twitterImage: String(seo.twitterImage ?? ""),
-          schemaType: String(seo.schemaType ?? "Product"),
+          metaTitle: seoString("metaTitle", record.metaTitle),
+          metaDescription: seoString("metaDescription", record.metaDescription),
+          metaKeywords: seoString("metaKeywords", record.metaKeywords),
+          focusKeyword: seoString("focusKeyword"),
+          canonicalUrl: seoString("canonicalUrl"),
+          metaRobots: seoString("metaRobots"),
+          ogTitle: seoString("ogTitle"),
+          ogDescription: seoString("ogDescription"),
+          ogImage: seoString("ogImage"),
+          ogType: seoString("ogType"),
+          twitterCard: seoString("twitterCard"),
+          twitterTitle: seoString("twitterTitle"),
+          twitterDescription: seoString("twitterDescription"),
+          twitterImage: seoString("twitterImage"),
+          schemaType: seoString("schemaType"),
           schemaData:
-            seo.schemaData && typeof seo.schemaData === "object"
-              ? JSON.stringify(seo.schemaData, null, 2)
-              : "",
-          slug: String(seo.slug ?? ""),
-          breadcrumbsTitle: String(seo.breadcrumbsTitle ?? ""),
-          primaryKeywordDensity: String(seo.primaryKeywordDensity ?? ""),
+            typeof seo.schemaData === "string"
+              ? seo.schemaData
+              : seo.schemaData && typeof seo.schemaData === "object"
+                ? JSON.stringify(seo.schemaData, null, 2)
+                : seoDefaults.schemaData,
+          slug: seoString("slug"),
+          breadcrumbsTitle: seoString("breadcrumbsTitle"),
+          primaryKeywordDensity: seoString("primaryKeywordDensity"),
         },
       };
     },
     mapValuesToPayload: (values) =>
       buildProductPayload(values, buildAttributeMetaById(attributes)),
   });
+
+  const productName = formik.values.productName.trim();
+  const productSlug = formik.values.productSlug;
+  const productImage = formik.values.variants[0]?.images[0]?.trim() ?? "";
+  const seoValues = formik.values.seo;
+  const setFormValues = formik.setValues;
+  const previousSeoSource = useRef({
+    productName: "",
+    productSlug: "",
+    image: "",
+  });
+
+  useEffect(() => {
+    const previous = previousSeoSource.current;
+    const sourceChanged =
+      previous.productName !== productName ||
+      previous.productSlug !== productSlug ||
+      previous.image !== productImage;
+    if (!sourceChanged) return;
+
+    if (!productName) {
+      previousSeoSource.current = {
+        productName,
+        productSlug,
+        image: productImage,
+      };
+      return;
+    }
+
+    const productNameChanged =
+      Boolean(previous.productName) && previous.productName !== productName;
+    const nextProductSlug =
+      productNameChanged || !productSlug.trim()
+        ? generateSlug(productName)
+        : productSlug.trim();
+    const nextDefaults = buildProductSeoDefaults(
+      productName,
+      nextProductSlug,
+      productImage,
+    );
+    const previousDefaults = previous.productName
+      ? buildProductSeoDefaults(
+          previous.productName,
+          previous.productSlug,
+          previous.image,
+        )
+      : null;
+    const seoUpdates: Partial<ProductSeoValues> = {};
+    const autoFields = [
+      "metaTitle",
+      "metaDescription",
+      "metaKeywords",
+      "focusKeyword",
+      "canonicalUrl",
+      "metaRobots",
+      "ogTitle",
+      "ogDescription",
+      "ogImage",
+      "ogType",
+      "twitterCard",
+      "twitterTitle",
+      "twitterDescription",
+      "twitterImage",
+      "schemaType",
+      "slug",
+      "breadcrumbsTitle",
+    ] as const satisfies readonly (keyof ProductSeoValues)[];
+
+    for (const field of autoFields) {
+      const currentValue = seoValues[field].trim();
+      if (
+        !currentValue ||
+        (currentValue !== nextDefaults[field] &&
+          previousDefaults &&
+          currentValue === previousDefaults[field])
+      ) {
+        seoUpdates[field] = nextDefaults[field];
+      }
+    }
+
+    const productSlugChanged = productSlug !== nextProductSlug;
+    if (productSlugChanged || Object.keys(seoUpdates).length > 0) {
+      void setFormValues(
+        (currentValues) => ({
+          ...currentValues,
+          productSlug: nextProductSlug,
+          seo: { ...currentValues.seo, ...seoUpdates },
+        }),
+        false,
+      );
+    }
+
+    previousSeoSource.current = {
+      productName,
+      productSlug: nextProductSlug,
+      image: productImage,
+    };
+  }, [
+    productSlug,
+    productImage,
+    productName,
+    seoValues,
+    setFormValues,
+  ]);
 
 
   async function loadChildLevelsFromParent(parentId: string, resetFromLevel = 0) {
@@ -1022,6 +1148,10 @@ export function ProductForm({ module, recordId }: AdminFormProps) {
 
           {currentStep === 3 && (
             <div className="space-y-6">
+              <p className="text-sm text-zinc-500">
+                SEO values are generated from the product name and selected image.
+                Customized fields are preserved.
+              </p>
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                 <FormFullWidth>
                   <FormInput
