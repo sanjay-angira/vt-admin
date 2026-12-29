@@ -1,4 +1,4 @@
-# Vrindavan Rasa Admin
+# Vrindavan Tattva Admin
 
 Standalone Next.js administration panel using the existing admin UI, API services, and authentication flow from `vr-frontend`.
 

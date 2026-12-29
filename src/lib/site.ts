@@ -27,7 +27,7 @@ export function getStorefrontUrl(): string {
 }
 
 export function getSiteName(): string {
-  return "Vrindavan Rasa";
+  return "Vrindavan Tattva";
 } 
 
 export function getApiBaseUrl(): string {

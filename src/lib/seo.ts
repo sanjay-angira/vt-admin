@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getSiteUrl } from "@/lib/site";
 
-const SITE_NAME = "Vrindavan Rasa";
+const SITE_NAME = "Vrindavan Tattva";
 /**
  * Public 1200×630 PNG. WhatsApp shows the full-width card only for an image
  * at least 300px wide and under 600KB. A new filename avoids a cached thumbnail.
@@ -10,7 +10,7 @@ const DEFAULT_OG_IMAGE = "/images/og-image.jpg";
 const DEFAULT_OG_IMAGE_WIDTH = 1200;
 const DEFAULT_OG_IMAGE_HEIGHT = 630;
 const DEFAULT_OG_IMAGE_TYPE = "image/jpg";
-const DEFAULT_OG_IMAGE_ALT = "Vrindavan Rasa | Premium Grocery, Puja Items & Daily Essentials";
+const DEFAULT_OG_IMAGE_ALT = "Vrindavan Tattva | Premium Grocery, Puja Items & Daily Essentials";
 
 export type SeoPageKey =
   | "home"
@@ -33,18 +33,18 @@ type SeoEntry = {
   path: string;
 };
 
-/** Static page SEO from the Vrindavan Rasa metadata brief. */
+/** Static page SEO from the Vrindavan Tattva metadata brief. */
 export const SEO_PAGES: Record<SeoPageKey, SeoEntry> = {
   home: {
-    title: "Vrindavan Rasa | Premium Grocery, Puja Items & Daily Essentials",
+    title: "Vrindavan Tattva | Premium Grocery, Puja Items & Daily Essentials",
     description:
-      "Shop premium groceries, spices, dry fruits, puja items, sweets, and daily essentials at Vrindavan Rasa. Fresh quality, secure payments, and fast delivery across India.",
+      "Shop premium groceries, spices, dry fruits, puja items, sweets, and daily essentials at Vrindavan Tattva. Fresh quality, secure payments, and fast delivery across India.",
     keywords:
-      "Vrindavan Rasa, online grocery, grocery shopping India, puja items, spices, dry fruits, sweets, daily essentials, pooja products, premium grocery",
+      "Vrindavan Tattva, online grocery, grocery shopping India, puja items, spices, dry fruits, sweets, daily essentials, pooja products, premium grocery",
     path: "/",
   },
   shop: {
-    title: "Shop Premium Groceries & Daily Essentials | Vrindavan Rasa",
+    title: "Shop Premium Groceries & Daily Essentials | Vrindavan Tattva",
     description:
       "Browse premium groceries, spices, dry fruits, sweets, pooja essentials, personal care, and everyday products at the best prices.",
     path: "/products",
@@ -56,57 +56,57 @@ export const SEO_PAGES: Record<SeoPageKey, SeoEntry> = {
     path: "/categories",
   },
   about: {
-    title: "About Vrindavan Rasa | Trusted Grocery & Spiritual Store",
+    title: "About Vrindavan Tattva | Trusted Grocery & Spiritual Store",
     description:
-      "Learn about Vrindavan Rasa, your trusted destination for premium groceries, pooja essentials, sweets, spices, and daily essentials.",
+      "Learn about Vrindavan Tattva, your trusted destination for premium groceries, pooja essentials, sweets, spices, and daily essentials.",
     path: "/about-us",
   },
   contact: {
-    title: "Contact Vrindavan Rasa | Customer Support & Assistance",
+    title: "Contact Vrindavan Tattva | Customer Support & Assistance",
     description:
-      "Need help? Contact Vrindavan Rasa for product inquiries, order support, shipping information, and customer assistance.",
+      "Need help? Contact Vrindavan Tattva for product inquiries, order support, shipping information, and customer assistance.",
     path: "/contact-us",
   },
   blog: {
-    title: "Healthy Living, Grocery Tips & Recipes | Vrindavan Rasa Blog",
+    title: "Healthy Living, Grocery Tips & Recipes | Vrindavan Tattva Blog",
     description:
       "Read expert tips on healthy living, recipes, spices, nutrition, pooja traditions, grocery shopping, and wellness.",
     path: "/blogs",
   },
   faq: {
-    title: "Frequently Asked Questions | Vrindavan Rasa",
+    title: "Frequently Asked Questions | Vrindavan Tattva",
     description:
       "Find answers about orders, shipping, payments, returns, products, and customer support.",
     path: "/faq",
   },
   privacy: {
-    title: "Privacy Policy | Vrindavan Rasa",
+    title: "Privacy Policy | Vrindavan Tattva",
     description:
-      "Read the Privacy Policy of Vrindavan Rasa to understand how we collect, use, and protect your personal information.",
+      "Read the Privacy Policy of Vrindavan Tattva to understand how we collect, use, and protect your personal information.",
     path: "/privacy-policy",
   },
   terms: {
-    title: "Terms & Conditions | Vrindavan Rasa",
+    title: "Terms & Conditions | Vrindavan Tattva",
     description:
-      "Review the Terms & Conditions governing the use of Vrindavan Rasa and our products and services.",
+      "Review the Terms & Conditions governing the use of Vrindavan Tattva and our products and services.",
     path: "/terms-and-conditions",
   },
   shipping: {
-    title: "Shipping Policy | Vrindavan Rasa",
+    title: "Shipping Policy | Vrindavan Tattva",
     description:
-      "Learn about shipping methods, delivery timelines, and order processing at Vrindavan Rasa.",
+      "Learn about shipping methods, delivery timelines, and order processing at Vrindavan Tattva.",
     path: "/shipping-policy",
   },
   returnRefund: {
-    title: "Return & Refund Policy | Vrindavan Rasa",
+    title: "Return & Refund Policy | Vrindavan Tattva",
     description:
-      "Understand our return, replacement, and refund policy for orders placed at Vrindavan Rasa.",
+      "Understand our return, replacement, and refund policy for orders placed at Vrindavan Tattva.",
     path: "/return-refund-policy",
   },
   cancellation: {
-    title: "Cancellation Policy | Vrindavan Rasa",
+    title: "Cancellation Policy | Vrindavan Tattva",
     description:
-      "Read the cancellation policy for orders placed on Vrindavan Rasa.",
+      "Read the cancellation policy for orders placed on Vrindavan Tattva.",
     path: "/cancellation-policy",
   },
 };
@@ -255,7 +255,7 @@ export function getProductPageMetadata(productName: string, options?: {
   const title = `${name} | Buy Online at Best Price | ${SITE_NAME}`;
   const description =
     options?.description?.trim() ||
-    `Buy ${name} online from Vrindavan Rasa. Premium quality, affordable prices, secure payments, and fast delivery across India.`;
+    `Buy ${name} online from Vrindavan Tattva. Premium quality, affordable prices, secure payments, and fast delivery across India.`;
 
   return buildPageMetadata({
     title,
@@ -274,7 +274,7 @@ export function getCategoryPageMetadata(categoryName: string, options?: {
   const title = `${name} | Buy Premium ${name} Online | ${SITE_NAME}`;
   const description =
     options?.description?.trim() ||
-    `Shop premium ${name} online at Vrindavan Rasa. Fresh quality, competitive prices, secure payments, and fast delivery across India.`;
+    `Shop premium ${name} online at Vrindavan Tattva. Fresh quality, competitive prices, secure payments, and fast delivery across India.`;
 
   return buildPageMetadata({
     title,

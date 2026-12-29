@@ -4,11 +4,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Vrindavan Rasa Admin",
-    template: "%s | Vrindavan Rasa Admin",
+    default: "Vrindavan Tattva Admin",
+    template: "%s | Vrindavan Tattva Admin",
   },
-  description: "Administration panel for Vrindavan Rasa.",
-  applicationName: "Vrindavan Rasa Admin",
+  description: "Administration panel for Vrindavan Tattva.",
+  applicationName: "Vrindavan Tattva Admin",
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",

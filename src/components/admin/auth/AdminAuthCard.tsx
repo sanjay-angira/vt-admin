@@ -16,8 +16,8 @@ export function AdminAuthCard({
       <div className="relative z-10 w-full max-w-md">
         <div className="mb-8 text-center">
           <Image
-            src="/logo/site-vertical-logo-old.svg"
-            alt="Vrindavan Rasa"
+            src="/logo/site-vertical-logo.svg"
+            alt="Vrindavan Tattva"
             width={240}
             height={70}
             className="mx-auto h-30 w-auto object-contain"
