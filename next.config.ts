@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
         hostname: "api.vrindavanrasa.com",
       },
       {
+        protocol: "https",
+        hostname: "api.vrindavantattva.com",
+      },
+      {
         protocol: "http",
         hostname: "localhost",
       },
