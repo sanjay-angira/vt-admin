@@ -16,11 +16,10 @@ export function AdminPanelShell({ children }: AdminPanelShellProps) {
   const [collapsed, setCollapsed] = useState(false);
 
   return (
-    <div className="admin-panel flex min-h-screen bg-slate-50">
+    <div className="admin-panel flex min-h-screen bg-[#faf8f3]">
       <div className="hidden lg:block">
         <AdminSidebar
           collapsed={collapsed}
-          onToggle={() => setCollapsed((value) => !value)}
           className="fixed left-0 top-0 z-30 h-screen"
         />
       </div>
@@ -35,7 +34,11 @@ export function AdminPanelShell({ children }: AdminPanelShellProps) {
           collapsed ? "lg:pl-20" : "lg:pl-64"
         }`}
       >
-        <AdminHeader onMenuClick={() => setMobileOpen(true)} />
+        <AdminHeader
+          onMenuClick={() => setMobileOpen(true)}
+          collapsed={collapsed}
+          onToggleSidebar={() => setCollapsed((value) => !value)}
+        />
         <main className="admin-panel-main">{children}</main>
       </div>
     </div>

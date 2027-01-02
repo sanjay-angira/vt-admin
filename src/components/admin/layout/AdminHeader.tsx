@@ -12,6 +12,8 @@ import { clearAdminAuth } from "@/services/redux/slices/adminSlices/adminAuthSli
 
 type AdminHeaderProps = {
   onMenuClick: () => void;
+  collapsed: boolean;
+  onToggleSidebar: () => void;
 };
 
 function getPageTitle(pathname: string) {
@@ -38,7 +40,11 @@ function getPageTitle(pathname: string) {
   return "Admin";
 }
 
-export function AdminHeader({ onMenuClick }: AdminHeaderProps) {
+export function AdminHeader({
+  onMenuClick,
+  collapsed,
+  onToggleSidebar,
+}: AdminHeaderProps) {
   const pathname = usePathname();
   const dispatch = useAppDispatch();
   const { admin } = useAppSelector(selectAdminAuth);
@@ -75,6 +81,30 @@ export function AdminHeader({ onMenuClick }: AdminHeaderProps) {
               strokeLinejoin="round"
               strokeWidth={2}
               d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          onClick={onToggleSidebar}
+          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          className="hidden rounded-lg p-2 text-zinc-600 hover:bg-zinc-100 lg:block"
+        >
+          <svg
+            className={`h-5 w-5 transition-transform duration-300 ${
+              collapsed ? "rotate-180" : ""
+            }`}
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M11 19l-7-7 7-7m8 14l-7-7 7-7"
             />
           </svg>
         </button>
