@@ -33,7 +33,7 @@ export function AdminSidebar({
       } ${className}`}
     >
       <div
-        className="flex h-16 shrink-0 items-center justify-center border-b-2 border-admin-primary bg-admin-sidebar"
+        className="flex h-16 shrink-0 items-center justify-center border-b-1 border-admin-primary bg-admin-sidebar"
       >
         <Link
           href="/dashboard"
