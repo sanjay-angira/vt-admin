@@ -12,7 +12,7 @@ export function AdminAuthCard({
   children,
 }: AdminAuthCardProps) {
   return (
-    <div className="admin-login-page flex min-h-screen items-center justify-center px-4 py-12">
+    <div className="admin-login-page fluid-glass-ui flex min-h-screen items-center justify-center px-4 py-12">
       <div className="relative z-10 w-full max-w-md">
         <div className="mb-8 text-center">
           <Image

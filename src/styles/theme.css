@@ -1,25 +1,30 @@
 /* Admin brand tokens — used by Tailwind utilities and plain CSS fallbacks */
 
 @theme {
-  --color-admin-primary: #c59d5f;
-  --color-admin-primary-hover: #a67c3d;
-  --color-admin-sidebar: #0a2a1b;
-  --color-admin-sidebar-hover: #123d28;
+  --color-admin-primary: #bd9b5a;
+  --color-admin-primary-hover: #9e783f;
+  --color-admin-sidebar: #0b2b1e;
+  --color-admin-sidebar-hover: #174632;
   --color-admin-surface: #ffffff;
-  --color-admin-muted: #fcf9f2;
-  --color-admin-border: #c59d5f59;
-  --color-admin-accent: #d4b483;
+  --color-admin-muted: #f6f3e9;
+  --color-admin-border: #bd9b5a52;
+  --color-admin-accent: #dfc48e;
 }
 
 :root {
-  --admin-primary: #c59d5f;
-  --admin-primary-hover: #a67c3d;
-  --admin-sidebar: #0a2a1b;
-  --admin-sidebar-hover: #123d28;
+  --admin-primary: #bd9b5a;
+  --admin-primary-hover: #9e783f;
+  --admin-sidebar: #0b2b1e;
+  --admin-sidebar-hover: #174632;
   --admin-surface: #ffffff;
-  --admin-muted: #fcf9f2;
-  --admin-border: rgba(197, 157, 95, 0.35);
-  --admin-accent: #d4b483;
+  --admin-muted: #f6f3e9;
+  --admin-border: rgba(189, 155, 90, 0.32);
+  --admin-accent: #dfc48e;
+  --admin-ink: #193629;
+  --admin-glass-surface: rgba(255, 255, 255, 0.72);
+  --admin-glass-strong: rgba(255, 255, 255, 0.9);
+  --admin-glass-border: rgba(255, 255, 255, 0.78);
+  --admin-glass-shadow: 0 18px 48px rgba(24, 53, 39, 0.1);
 }
 
 /*

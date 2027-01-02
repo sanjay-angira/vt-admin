@@ -18,7 +18,7 @@ export function AdminMobileSidebar({
       <button
         type="button"
         aria-label="Close menu"
-        className="absolute inset-0 bg-black/60"
+        className="admin-mobile-backdrop absolute inset-0 bg-black/60"
         onClick={onClose}
       />
 

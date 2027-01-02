@@ -16,7 +16,7 @@ export function AdminPanelShell({ children }: AdminPanelShellProps) {
   const [collapsed, setCollapsed] = useState(false);
 
   return (
-    <div className="admin-panel flex min-h-screen bg-[#faf8f3]">
+    <div className="admin-panel fluid-glass-ui flex min-h-screen">
       <div className="hidden lg:block">
         <AdminSidebar
           collapsed={collapsed}
@@ -39,7 +39,7 @@ export function AdminPanelShell({ children }: AdminPanelShellProps) {
           collapsed={collapsed}
           onToggleSidebar={() => setCollapsed((value) => !value)}
         />
-        <main className="admin-panel-main">{children}</main>
+        <main className="admin-panel-main fluid-ui">{children}</main>
       </div>
     </div>
   );
