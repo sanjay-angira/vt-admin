@@ -164,7 +164,6 @@ export function AdminLoginForm() {
         type="submit"
         fullWidth
         isLoading={isLoading}
-        className="uiverse-login-button"
       >
         Sign in to admin
       </Button>
